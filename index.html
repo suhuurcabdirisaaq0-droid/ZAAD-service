@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="so">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZAAD Service - Web App</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --card-2: #0b1220;
+        --accent: #16a34a;
+        --accent-hover: #15803d;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --border: #334155;
+        --danger: #ef4444;
+        --info: #38bdf8;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #090d16, var(--bg));
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .phone-frame {
+        width: 100%;
+        max-width: 440px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      }
+
+      .header {
+        background: var(--accent);
+        padding: 18px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .header h1 {
+        font-size: 1.25rem;
+        letter-spacing: 0.5px;
+      }
+
+      .header span {
+        font-size: 0.78rem;
+        background: rgba(0, 0, 0, 0.25);
+        padding: 4px 10px;
+        border-radius: 999px;
+      }
+
+      .screen {
+        padding: 20px;
+      }
+
+      .ussd-box {
+        background: var(--card-2);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px;
+        margin-bottom: 18px;
+      }
+
+      .ussd-title {
+        color: var(--info);
+        font-weight: 700;
+        margin-bottom: 10px;
+        font-size: 0.95rem;
+      }
+
+      .menu-list {
+        list-style: none;
+        display: grid;
+        gap: 8px;
+      }
+
+      .menu-btn {
+        width: 100%;
+        text-align: left;
+        background: var(--card);
+        color: var(--text);
+        border: 1px solid var(--border);
+        padding: 11px 14px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 0.95rem;
+        transition: 0.15s ease;
+      }
+
+      .menu-btn:hover {
+        border-color: var(--accent);
+        background: #243349;
+      }
+
+      .panel {
+        background: var(--card-2);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px;
+        margin-bottom: 16px;
+        display: none;
+      }
+
+      .panel.active {
+        display: block;
+      }
+
+      .panel h2 {
+        font-size: 1.05rem;
+        margin-bottom: 12px;
+        color: #86efac;
+      }
+
+      .balance-amount {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #4ade80;
+        margin: 8px 0 12px;
+      }
+
+      label {
+        display: block;
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin-bottom: 5px;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: var(--text);
+        margin-bottom: 12px;
+        font-size: 0.95rem;
+      }
+
+      input:focus,
+      select:focus {
+        outline: none;
+        border-color: var(--accent);
+      }
+
+      .btn-row {
+        display: flex;
+        gap: 10px;
+      }
+
+      .btn-primary {
+        flex: 1;
+        background: var(--accent);
+        color: white;
+        border: none;
+        padding: 11px 14px;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-hover);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: var(--muted);
+        border: 1px solid var(--border);
+        padding: 11px 14px;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+
+      .btn-secondary:hover {
+        color: var(--text);
+        border-color: var(--muted);
+      }
+
+      .message {
+        padding: 12px 14px;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        margin-bottom: 14px;
+        display: none;
+      }
+
+      .message.show {
+        display: block;
+      }
+
+      .message.success {
+        background: rgba(22, 163, 74, 0.2);
+        border: 1px solid #22c55e;
+        color: #bbf7d0;
+      }
+
+      .message.error {
+        background: rgba(239, 68, 68, 0.2);
+        border: 1px solid var(--danger);
+        color: #fecaca;
+      }
+
+      .tx-list {
+        max-height: 180px;
+        overflow-y: auto;
+        display: grid;
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      .tx-item {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-size: 0.85rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .tx-sub {
+        color: var(--muted);
+        font-size: 0.76rem;
+        margin-top: 2px;
+      }
+
+      .reset-wrap {
+        text-align: center;
+        margin-top: 6px;
+      }
+
+      .reset-link {
+        background: none;
+        border: none;
+        color: var(--muted);
+        font-size: 0.8rem;
+        text-decoration: underline;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="phone-frame">
+      <div class="header">
+        <h1>ZAAD SERVICE</h1>
+        <span id="pinStatus">PIN: 1234</span>
+      </div>
+
+      <div class="screen">
+        <div id="feedback" class="message"></div>
+
+        <!-- Main Zaad Options -->
+        <div class="ussd-box">
+          <div class="ussd-title">Zaad Service — Dooro Adeegga</div>
+          <ul class="menu-list">
+            <li>
+              <button class="menu-btn" onclick="openPanel('balancePanel')">
+                1. Check Balance (Hubi Hadhaaga)
+              </button>
+            </li>
+            <li>
+              <button class="menu-btn" onclick="openPanel('sendPanel')">
+                2. Send Money (Dir Lacag)
+              </button>
+            </li>
+            <li>
+              <button class="menu-btn" onclick="openPanel('otherPanel')">
+                3. Other Options (Adeegyo Kale)
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 1. Check Balance -->
+        <div id="balancePanel" class="panel active">
+          <h2>1. Check Balance</h2>
+          <p style="color: var(--muted); font-size: 0.88rem">
+            Hadhaagaaga hadda waa:
+          </p>
+          <div id="balanceDisplay" class="balance-amount">$0.00</div>
+          <button class="btn-secondary" onclick="refreshBalance()">
+            Cusboonaysii Hadhaaga
+          </button>
+        </div>
+
+        <!-- 2. Send Money -->
+        <div id="sendPanel" class="panel">
+          <h2>2. Send Money</h2>
+          <label for="recipientPhone"
+            >Lambarka Qaataha (SUHUUR: 0636691611)</label
+          >
+          <input type="text" id="recipientPhone" placeholder="Geli lambarka" />
+
+          <label for="sendAmount">Cadadka Lacagta ($)</label>
+          <input
+            type="number"
+            id="sendAmount"
+            placeholder="0.00"
+            step="0.01"
+            min="0.01"
+          />
+
+          <label for="sendPin">Geli PIN-kaaga</label>
+          <input
+            type="password"
+            id="sendPin"
+            placeholder="****"
+            maxlength="6"
+          />
+
+          <div class="btn-row">
+            <button class="btn-primary" onclick="handleSendMoney()">
+              Dir Lacagta
+            </button>
+            <button class="btn-secondary" onclick="clearSendForm()">
+              Nadiifi
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Other Options -->
+        <div id="otherPanel" class="panel">
+          <h2>3. Other Options</h2>
+
+          <label for="subOption">Dooro Adeeg</label>
+          <select id="subOption" onchange="toggleSubOption()">
+            <option value="deposit">Deposit / Top-up (Ku Shub Lacag)</option>
+            <option value="history">Mini Statement (Dhaqdhaqaaqa)</option>
+            <option value="pin">Change PIN (Beddel PIN-ka)</option>
+          </select>
+
+          <!-- Deposit -->
+          <div id="subDeposit">
+            <label for="depositAmount">Cadadka aad ku shubayso ($)</label>
+            <input
+              type="number"
+              id="depositAmount"
+              placeholder="10.00"
+              step="0.01"
+              min="0.01"
+            />
+            <button
+              class="btn-primary"
+              style="width: 100%"
+              onclick="handleDeposit()"
+            >
+              Ku Shub Xisaabta
+            </button>
+          </div>
+
+          <!-- History -->
+          <div id="subHistory" style="display: none">
+            <p style="font-size: 0.85rem; color: var(--muted)">
+              Dhaqdhaqaaqyadii u dambeeyay:
+            </p>
+            <div id="txList" class="tx-list"></div>
+          </div>
+
+          <!-- Change PIN -->
+          <div id="subPin" style="display: none">
+            <label for="oldPin">PIN-kii hore</label>
+            <input type="password" id="oldPin" maxlength="6" />
+            <label for="newPin">PIN-ka cusub (4-6 god)</label>
+            <input type="password" id="newPin" maxlength="6" />
+            <button
+              class="btn-primary"
+              style="width: 100%"
+              onclick="handleChangePin()"
+            >
+              Keydi PIN-ka Cusub
+            </button>
+          </div>
+        </div>
+
+        <div class="reset-wrap">
+          <button class="reset-link" onclick="resetDemoData()">
+            Dib u deji xogta tijaabada (Local Storage)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const STORAGE_KEY = "zaad_web_app_data_v1";
+
+      const defaultData = {
+        balance: 250.0,
+        pin: "1234",
+        transactions: [
+          {
+            type: "Deposit",
+            detail: "Initial Demo Balance",
+            amount: 250.0,
+            date: new Date().toLocaleString(),
+          },
+        ],
+      };
+
+      function loadData() {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultData));
+          return structuredClone(defaultData);
+        }
+        try {
+          return JSON.parse(raw);
+        } catch {
+          return structuredClone(defaultData);
+        }
+      }
+
+      function saveData(data) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      }
+
+      let state = loadData();
+
+      function showMessage(text, type = "success") {
+        const box = document.getElementById("feedback");
+        box.textContent = text;
+        box.className = `message show ${type}`;
+      }
+
+      function hideMessage() {
+        const box = document.getElementById("feedback");
+        box.className = "message";
+      }
+
+      function openPanel(panelId) {
+        hideMessage();
+        document
+          .querySelectorAll(".panel")
+          .forEach((p) => p.classList.remove("active"));
+        document.getElementById(panelId).classList.add("active");
+        renderUI();
+      }
+
+      function refreshBalance() {
+        state = loadData();
+        renderUI();
+        showMessage(
+          `Hadhaagaaga hadda waa $${state.balance.toFixed(2)}.`,
+          "success",
+        );
+      }
+
+      function handleSendMoney() {
+        hideMessage();
+        const phone = document.getElementById("recipientPhone").value.trim();
+        const amount = parseFloat(document.getElementById("sendAmount").value);
+        const pin = document.getElementById("sendPin").value.trim();
+
+        if (!phone || phone.length < 7) {
+          return showMessage("Fadlan geli lambar sax ah.", "error");
+        }
+        if (isNaN(amount) || amount <= 0) {
+          return showMessage("Fadlan geli lacag ka badan $0.00.", "error");
+        }
+        if (pin !== state.pin) {
+          return showMessage("PIN-ka aad gelisay waa khalad.", "error");
+        }
+        if (amount > state.balance) {
+          return showMessage("Hadhaagaagu kuma filna lacagtan.", "error");
+        }
+
+        state.balance = +(state.balance - amount).toFixed(2);
+        state.transactions.unshift({
+          type: "Sent",
+          detail: `To ${phone}`,
+          amount: -amount,
+          date: new Date().toLocaleString(),
+        });
+
+        saveData(state);
+        renderUI();
+        clearSendForm();
+        showMessage(
+          `Waxaad $${amount.toFixed(2)} u dirtay ${phone}. Hadhaaga cusub: $${state.balance.toFixed(2)}.`,
+          "success",
+        );
+      }
+
+      function clearSendForm() {
+        document.getElementById("recipientPhone").value = "";
+        document.getElementById("sendAmount").value = "";
+        document.getElementById("sendPin").value = "";
+      }
+
+      function toggleSubOption() {
+        const val = document.getElementById("subOption").value;
+        document.getElementById("subDeposit").style.display =
+          val === "deposit" ? "block" : "none";
+        document.getElementById("subHistory").style.display =
+          val === "history" ? "block" : "none";
+        document.getElementById("subPin").style.display =
+          val === "pin" ? "block" : "none";
+        renderTransactions();
+      }
+
+      function handleDeposit() {
+        hideMessage();
+        const amount = parseFloat(
+          document.getElementById("depositAmount").value,
+        );
+        if (isNaN(amount) || amount <= 0) {
+          return showMessage(
+            "Fadlan geli lacag sax ah oo aad ku shubayso.",
+            "error",
+          );
+        }
+
+        state.balance = +(state.balance + amount).toFixed(2);
+        state.transactions.unshift({
+          type: "Deposit",
+          detail: "Account Top-up",
+          amount: amount,
+          date: new Date().toLocaleString(),
+        });
+
+        saveData(state);
+        document.getElementById("depositAmount").value = "";
+        renderUI();
+        showMessage(
+          `Waxaad ku shubatay $${amount.toFixed(2)}. Hadhaaga cusub: $${state.balance.toFixed(2)}.`,
+          "success",
+        );
+      }
+
+      function handleChangePin() {
+        hideMessage();
+        const oldPin = document.getElementById("oldPin").value.trim();
+        const newPin = document.getElementById("newPin").value.trim();
+
+        if (oldPin !== state.pin) {
+          return showMessage("PIN-kii hore waa khalad.", "error");
+        }
+        if (!/^\d{4,6}$/.test(newPin)) {
+          return showMessage(
+            "PIN-ka cusub waa inuu ka koobnaadaa 4 ilaa 6 god (tiro).",
+            "error",
+          );
+        }
+
+        state.pin = newPin;
+        saveData(state);
+        document.getElementById("oldPin").value = "";
+        document.getElementById("newPin").value = "";
+        renderUI();
+        showMessage("PIN-kaaga si guul leh ayaa loo beddelay.", "success");
+      }
+
+      function renderTransactions() {
+        const container = document.getElementById("txList");
+        if (!state.transactions.length) {
+          container.innerHTML = `<div class="tx-item"><span>Wali dhaqdhaqaaq ma jiro.</span></div>`;
+          return;
+        }
+
+        container.innerHTML = state.transactions
+          .map((tx) => {
+            const sign = tx.amount >= 0 ? "+" : "-";
+            const color = tx.amount >= 0 ? "#4ade80" : "#f87171";
+            return `
+            <div class="tx-item">
+              <div>
+                <strong>${tx.type}</strong> — ${tx.detail}
+                <div class="tx-sub">${tx.date}</div>
+              </div>
+              <span style="color: ${color}; font-weight: 700;">${sign}$${Math.abs(tx.amount).toFixed(2)}</span>
+            </div>
+          `;
+          })
+          .join("");
+      }
+
+      function resetDemoData() {
+        state = structuredClone(defaultData);
+        saveData(state);
+        renderUI();
+        showMessage(
+          "Xogtii tijaabada waa la cusboonaysiiyay ($250.00, PIN: 1234).",
+          "success",
+        );
+      }
+
+      function renderUI() {
+        document.getElementById("balanceDisplay").textContent =
+          `$${state.balance.toFixed(2)}`;
+        document.getElementById("pinStatus").textContent = `PIN: ${state.pin}`;
+        renderTransactions();
+      }
+
+      renderUI();
+    </script>
+  </body>
+</html>
