@@ -1,0 +1,53 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --green: #08a65a;
+  --deep: #063d2a;
+  --lime: #b7ef43;
+  --ink: #13251d;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, Arial, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 15%, rgba(183,239,67,.28), transparent 28%),
+    radial-gradient(circle at 85% 80%, rgba(8,166,90,.18), transparent 30%),
+    #f2f7f2;
+}
+.page { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 35px 18px; gap: 22px; }
+.intro { text-align: center; max-width: 560px; }
+.eyebrow { display: inline-block; color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: 3px; }
+h1 { margin: 10px 0 8px; font-size: clamp(28px, 5vw, 42px); letter-spacing: -1.5px; }
+.intro p { margin: 7px 0; color: #53645b; line-height: 1.6; }
+.notice { display: inline-block; max-width: 480px; padding: 9px 13px; border: 1px solid #dce9dc; border-radius: 12px; background: #fff; font-size: 11px; }
+.phone { width: min(340px, 92vw); padding: 13px 12px 10px; border: 5px solid #1a211e; border-radius: 42px; background: linear-gradient(145deg,#353d39,#080d0b); box-shadow: 0 28px 65px rgba(12,45,29,.28), inset 0 1px 2px #89918c; }
+.speaker { width: 76px; height: 7px; margin: 1px auto 11px; border-radius: 9px; background: #111714; }
+.screen { min-height: 590px; overflow: hidden; border-radius: 27px; background: linear-gradient(160deg,#f8fff7,#e9f5e9); }
+.status { display: flex; justify-content: space-between; padding: 14px 19px 8px; color: #213b2b; font-size: 11px; font-weight: 700; }
+.screen-content { padding: 16px 18px 20px; text-align: center; }
+.brand-mark { display: inline-flex; align-items: center; justify-content: center; width: 78px; height: 38px; margin: 4px auto 15px; border-radius: 12px; background: var(--green); color: white; font-size: 20px; font-weight: 800; letter-spacing: -1px; box-shadow: 0 7px 15px #08a65a35; }
+.screen h2 { margin: 4px 0; font-size: 20px; }
+.hint { margin: 5px 0 15px; color: #718078; font-size: 12px; }
+.dial-input { width: 100%; height: 48px; border: 1px solid #d8e7d9; border-radius: 13px; background: white; text-align: center; font: 700 22px Inter, sans-serif; color: var(--deep); letter-spacing: 2px; outline: none; }
+.keypad { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin: 19px 5px 16px; }
+.keypad button { height: 52px; border: 1px solid #e0eae0; border-radius: 15px; background: white; color: #193a29; font: 600 20px Inter,sans-serif; box-shadow: 0 3px 7px #193a2910; cursor: pointer; transition: .15s; }
+.keypad button:active { transform: scale(.95); background: #e2f6e4; }
+.call-row { display: flex; align-items: center; justify-content: center; gap: 18px; }
+.call-btn { min-width: 150px; height: 48px; border: 0; border-radius: 25px; background: linear-gradient(135deg,#12bd69,#078c4c); color: white; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 18px #08a65a35; }
+.delete-btn { width: 45px; height: 45px; border: 1px solid #dce8dc; border-radius: 50%; background: white; font-size: 21px; cursor: pointer; }
+.home-button { width: 38px; height: 5px; margin: 10px auto 0; border-radius: 8px; background: #818984; }
+.tip { margin: 0; color: #68786e; font-size: 13px; text-align: center; }
+.menu-head { margin: 4px 0 13px; padding: 13px; border-radius: 13px; background: var(--deep); color: white; text-align: left; }
+.menu-head strong { display: block; font-size: 19px; letter-spacing: 1px; }
+.menu-head small { color: #c8ebd3; }
+.menu-message { margin: 12px 2px; text-align: left; font-size: 13px; line-height: 1.55; color: #294535; }
+.menu-options { display: grid; gap: 8px; margin-top: 14px; }
+.menu-option { display: flex; align-items: center; gap: 10px; width: 100%; padding: 11px 12px; border: 1px solid #dce9dc; border-radius: 12px; background: white; text-align: left; color: #183b29; font: 600 12px Inter,sans-serif; cursor: pointer; }
+.menu-option span { display: grid; place-items: center; width: 25px; height: 25px; flex: 0 0 25px; border-radius: 8px; background: #e4f7e8; color: var(--green); font-weight: 800; }
+.menu-option:hover { border-color: #8acb9e; background: #f7fff8; }
+.back-option { justify-content: center; background: #e8f4e9; }
+.small-action { margin-top: 12px; padding: 10px 15px; border: 0; border-radius: 20px; background: var(--green); color: white; font-weight: 700; cursor: pointer; }
+@media (max-height: 780px) { .page { padding: 18px; gap: 12px; } .screen { min-height: 550px; } }

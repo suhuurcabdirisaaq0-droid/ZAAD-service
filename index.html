@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZAAD Service Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="intro">
+      <span class="eyebrow">ZAAD SERVICE</span>
+      <h1>USSD Phone Demo</h1>
+      <p>Ku tijaabi menu-ga ZAAD adigoo garaacaya <strong>*888#</strong>.</p>
+      <p class="notice">DEMO KELIYA — kuma xirna adeegga rasmiga ah ee Telesom, mana qabto lacag ama PIN dhab ah.</p>
+    </section>
+
+    <section class="phone" aria-label="Telefoon tijaabo ah">
+      <div class="speaker"></div>
+      <div class="screen">
+        <div class="status"><span>9:41</span><span>● ● ● ▰</span></div>
+        <div class="screen-content" id="screenContent">
+          <div class="brand-mark">ZAAD</div>
+          <h2>Dial a number</h2>
+          <p class="hint">Geli lambarka adeegga</p>
+          <input id="dialInput" class="dial-input" type="text" value="" placeholder="*888#" aria-label="Lambarka la garaacayo" readonly>
+          <div class="keypad" id="keypad">
+            <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+            <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
+            <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
+            <button data-key="*">*</button><button data-key="0">0</button><button data-key="#">#</button>
+          </div>
+          <div class="call-row">
+            <button id="deleteBtn" class="delete-btn" aria-label="Tirtir">⌫</button>
+            <button id="callBtn" class="call-btn">📞 Call</button>
+          </div>
+        </div>
+      </div>
+      <div class="home-button"></div>
+    </section>
+    <p class="tip">Talo: garaac <strong>*888#</strong>, kadib taabo Call.</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
