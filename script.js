@@ -28,7 +28,7 @@ function showMainMenu() {
         `<button class="menu-option" data-service="${id}"><span>${n}</span>${name}</button>`
       ).join("")}
     </div>
-    <p class="menu-message">Tani waa tijaabo DEMO oo keliya.</p>
+    <p class="menu-message">Tani waa tijaabo suhur oo keliya.</p>
   `;
 
   screenContent.querySelectorAll("[data-service]").forEach(btn => {
